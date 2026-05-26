@@ -1,9 +1,10 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import Link from "next/link"
 import Image from "next/image"
-import { Menu, X } from "lucide-react"
+import { Menu, X, Globe } from "lucide-react"
+import { useTranslations, useLocale } from "next-intl"
 import { ConnectWalletButton } from "@/components/wallet/connect-wallet-button"
 import { AuthSignedIn, AuthSignedOut } from "@/components/auth/auth-gates"
 import {
@@ -13,14 +14,29 @@ import {
 } from "@/components/auth/auth-buttons"
 import { Button } from "@/components/ui/button"
 
-const navLinks = [
-  { href: "#features", label: "Características" },
-  { href: "#flujo", label: "Flujo" },
-  { href: "#comparison", label: "Comparativa" },
-]
-
 export function Navbar() {
+  const t = useTranslations("nav")
+  const locale = useLocale()
   const [open, setOpen] = useState(false)
+  const [currentLocale, setCurrentLocale] = useState(locale)
+
+  useEffect(() => {
+    setCurrentLocale(locale)
+  }, [locale])
+
+  const switchLocale = () => {
+    const next = currentLocale === "es" ? "en" : "es"
+    localStorage.setItem("NEXT_LOCALE", next)
+    document.cookie = `NEXT_LOCALE=${next};path=/;max-age=31536000`
+    setCurrentLocale(next)
+    window.location.reload()
+  }
+
+  const navLinks = [
+    { href: "#features", label: t("features") },
+    { href: "#flujo", label: t("flow") },
+    { href: "#comparison", label: t("comparison") },
+  ]
 
   return (
     <nav className="fixed top-0 z-50 w-full border-b border-[hsl(var(--accent))]/15 bg-[hsl(var(--background))]/95 backdrop-blur-xl">
@@ -50,22 +66,32 @@ export function Navbar() {
         </div>
 
         <div className="hidden items-center gap-3 md:flex">
+          {/* Language switcher */}
+          <button
+            onClick={switchLocale}
+            className="flex items-center gap-1.5 rounded-lg border border-[hsl(var(--accent))]/20 px-2.5 py-1.5 text-xs font-medium text-muted-foreground hover:border-[hsl(var(--accent))]/40 hover:text-foreground transition-colors"
+            title={currentLocale === "es" ? "Switch to English" : "Cambiar a Español"}
+          >
+            <Globe className="h-3.5 w-3.5" />
+            <span>{currentLocale === "es" ? "EN" : "ES"}</span>
+          </button>
+
           <AuthSignedOut>
             <AuthSignInButton mode="modal">
               <Button variant="ghost" size="sm">
-                Iniciar sesión
+                {t("signIn")}
               </Button>
             </AuthSignInButton>
             <AuthSignUpButton mode="modal">
-              <Button size="sm">Registrarse</Button>
+              <Button size="sm">{t("signUp")}</Button>
             </AuthSignUpButton>
           </AuthSignedOut>
           <AuthSignedIn>
             <Button variant="outline" size="sm" asChild>
-              <Link href="/app">Ir al dashboard</Link>
+              <Link href="/app">{t("dashboard")}</Link>
             </Button>
             <ConnectWalletButton
-              label="Entrar"
+              label={t("enter")}
               redirectOnConnect
               variant="outline"
             />
@@ -76,7 +102,7 @@ export function Navbar() {
         <button
           onClick={() => setOpen(!open)}
           className="text-muted-foreground md:hidden"
-          aria-label="Toggle menu"
+          aria-label={t("toggleMenu")}
         >
           {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
@@ -95,23 +121,31 @@ export function Navbar() {
                 {link.label}
               </a>
             ))}
+            {/* Mobile language switcher */}
+            <button
+              onClick={switchLocale}
+              className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
+            >
+              <Globe className="h-4 w-4" />
+              {currentLocale === "es" ? "English" : "Español"}
+            </button>
             <div className="flex flex-col gap-3 border-t border-border/40 pt-4">
               <AuthSignedOut>
                 <AuthSignInButton mode="modal">
                   <Button variant="outline" className="w-full">
-                    Iniciar sesión
+                    {t("signIn")}
                   </Button>
                 </AuthSignInButton>
                 <AuthSignUpButton mode="modal">
-                  <Button className="w-full">Registrarse</Button>
+                  <Button className="w-full">{t("signUp")}</Button>
                 </AuthSignUpButton>
               </AuthSignedOut>
               <AuthSignedIn>
                 <Button variant="outline" className="w-full" asChild>
-                  <Link href="/app">Ir al dashboard</Link>
+                  <Link href="/app">{t("dashboard")}</Link>
                 </Button>
                 <ConnectWalletButton
-                  label="Entrar"
+                  label={t("enter")}
                   redirectOnConnect
                   variant="primary"
                 />

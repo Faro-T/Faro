@@ -1,49 +1,52 @@
-import { Upload, ScanLine, Coins, Banknote } from "lucide-react"
+"use client"
 
-const steps = [
-  {
-    icon: Upload,
-    number: "01",
-    title: "Sube tu factura",
-    description:
-      "Carga el XML o PDF de tu factura por cobrar. Nuestro sistema la valida automaticamente.",
-  },
-  {
-    icon: ScanLine,
-    number: "02",
-    title: "Verificacion y scoring",
-    description:
-      "Analizamos al deudor, monto y vencimiento para generar un perfil de riesgo transparente.",
-  },
-  {
-    icon: Coins,
-    number: "03",
-    title: "Certificación en Stellar",
-    description:
-      "La factura se certifica en la red con un contrato inteligente que garantiza los términos.",
-  },
-  {
-    icon: Banknote,
-    number: "04",
-    title: "Recibe tu liquidez",
-    description:
-      "Inversores financian tu factura y recibes stablecoins en tu wallet en menos de 48 horas.",
-  },
-]
+import { Upload, ScanLine, Coins, Banknote } from "lucide-react"
+import { useTranslations } from "next-intl"
+
+const icons = [Upload, ScanLine, Coins, Banknote]
 
 export function HowItWorks() {
+  const t = useTranslations("howItWorks")
+
+  const steps = [
+    {
+      icon: icons[0],
+      number: t("steps.0.number"),
+      title: t("steps.0.title"),
+      description: t("steps.0.description"),
+    },
+    {
+      icon: icons[1],
+      number: t("steps.1.number"),
+      title: t("steps.1.title"),
+      description: t("steps.1.description"),
+    },
+    {
+      icon: icons[2],
+      number: t("steps.2.number"),
+      title: t("steps.2.title"),
+      description: t("steps.2.description"),
+    },
+    {
+      icon: icons[3],
+      number: t("steps.3.number"),
+      title: t("steps.3.title"),
+      description: t("steps.3.description"),
+    },
+  ]
+
   return (
     <section id="how-it-works" className="relative py-24 bg-background">
       <div className="mx-auto max-w-7xl px-6">
         <div className="text-center">
           <span className="text-sm font-medium uppercase tracking-widest text-[hsl(var(--accent))]">
-            Proceso
+            {t("sectionLabel")}
           </span>
           <h2 className="mt-4 font-display text-balance text-3xl font-bold sm:text-4xl text-foreground">
-            Cómo funciona
+            {t("title")}
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-pretty text-muted-foreground">
-            El inversionista paga con descuento y tú recibes esa liquidez al instante; al vencimiento el negocio paga el 100% y el inversionista recibe su ganancia.
+            {t("subtitle")}
           </p>
         </div>
 

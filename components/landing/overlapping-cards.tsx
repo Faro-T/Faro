@@ -1,22 +1,27 @@
+"use client"
+
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
-
-const sampleInvoices = [
-  { id: "RWA-001", debtor: "Comercial ABC S.A.", amount: "$24,500", rate: "8.2%", term: "60 días" },
-  { id: "RWA-002", debtor: "Distribuidora Norte", amount: "$18,750", rate: "9.1%", term: "45 días" },
-  { id: "RWA-003", debtor: "Tech Solutions MX", amount: "$42,000", rate: "7.5%", term: "90 días" },
-]
+import { useTranslations } from "next-intl"
 
 export function OverlappingCards() {
+  const t = useTranslations("overlappingCards")
+
+  const sampleInvoices = [
+    { id: t("invoices.0.id"), debtor: t("invoices.0.debtor"), amount: t("invoices.0.amount"), rate: t("invoices.0.rate"), term: t("invoices.0.term") },
+    { id: t("invoices.1.id"), debtor: t("invoices.1.debtor"), amount: t("invoices.1.amount"), rate: t("invoices.1.rate"), term: t("invoices.1.term") },
+    { id: t("invoices.2.id"), debtor: t("invoices.2.debtor"), amount: t("invoices.2.amount"), rate: t("invoices.2.rate"), term: t("invoices.2.term") },
+  ]
+
   return (
     <section className="relative py-20 overflow-hidden bg-background">
       <div className="mx-auto max-w-7xl px-6">
         <div className="text-center mb-12">
           <h2 className="font-display text-balance text-2xl font-bold sm:text-3xl text-foreground">
-            Facturas en mercado
+            {t("title")}
           </h2>
           <p className="mt-2 text-sm text-muted-foreground">
-            Oportunidades con descuento 8, 9 o 10%. Liquidez para proveedores, rentabilidad para inversionistas.
+            {t("subtitle")}
           </p>
         </div>
         <div className="flex justify-center">
@@ -47,7 +52,7 @@ export function OverlappingCards() {
             href="/app/market"
             className="inline-flex items-center gap-2 text-sm font-semibold text-[hsl(var(--accent))] hover:underline"
           >
-            Ver todo el mercado
+            {t("viewAll")}
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>

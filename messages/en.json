@@ -1,0 +1,169 @@
+{
+  "nav": {
+    "features": "Features",
+    "flow": "Flow",
+    "comparison": "Comparison",
+    "signIn": "Sign in",
+    "signUp": "Sign up",
+    "dashboard": "Go to dashboard",
+    "enter": "Enter",
+    "toggleMenu": "Toggle menu"
+  },
+  "hero": {
+    "poweredBy": "Powered by Stellar · Trust and technology",
+    "title1": "Real liquidity.",
+    "title2": "For your business.",
+    "subtitle": "Immediate liquidity for your SME. Certify and upload receivables with on-chain backing, without banks or bureaucracy. Reliability and transparency.",
+    "secureEscrow": "Secure escrow",
+    "liquidity48h": "48h liquidity",
+    "discount8to10": "8–10% discount",
+    "cta": "Get started",
+    "viewFlow": "View flow",
+    "stats": [
+      { "value": "$2.4M", "label": "Certified invoices" },
+      { "value": "340+", "label": "Active SMEs" },
+      { "value": "< 48h", "label": "Time to liquidity" }
+    ],
+    "onChainBacking": "On-chain backing",
+    "clearReturns": "Clear returns",
+    "visualSpace": "Space for illustrations and animations",
+    "visualDesc": "You can integrate flow diagrams, videos, or product animations here."
+  },
+  "features": {
+    "sectionLabel": "Features",
+    "title": "Everything your SME needs",
+    "subtitle": "Tools with trust and technology: liquidity, transparency, and real backing.",
+    "items": [
+      {
+        "title": "Invoice certification",
+        "description": "Upload and certify your receivables on Stellar. They are backed as real-world assets (RWA) and available for investors to fund."
+      },
+      {
+        "title": "Liquidity in under 48h",
+        "description": "Access working capital without waiting 30, 60, or 90 days. The market funds your invoices instantly."
+      },
+      {
+        "title": "On-chain security",
+        "description": "Each invoice is registered as an immutable smart contract. Full transparency for all parties."
+      },
+      {
+        "title": "Returns for investors",
+        "description": "Investors access fixed-income opportunities backed by verified invoices from real businesses."
+      },
+      {
+        "title": "No banking intermediaries",
+        "description": "Decentralized protocol that eliminates traditional bureaucracy. Lower costs, higher speed."
+      },
+      {
+        "title": "Regional access",
+        "description": "Designed for SMEs in Latin America. Operates in multiple stablecoins on Stellar."
+      }
+    ],
+    "comparisonTitle": "Faro vs Traditional Banking",
+    "comparisonSubtitle": "Compare the traditional factoring process with our decentralized platform.",
+    "aspect": "Aspect",
+    "bank": "Bank",
+    "comparisonRows": [
+      { "feature": "Approval time", "faro": "< 48 hours", "bank": "2-6 weeks" },
+      { "feature": "Discount rate", "faro": "1.5% - 3%", "bank": "4% - 12%" },
+      { "feature": "Documentation", "faro": "XML/PDF invoice", "bank": "Financial statements, guarantees, collateral" },
+      { "feature": "Transparency", "faro": "On-chain, auditable", "bank": "Opaque" },
+      { "feature": "Accessibility", "faro": "Any SME", "bank": "Credit history required" }
+    ]
+  },
+  "howItWorks": {
+    "sectionLabel": "Process",
+    "title": "How it works",
+    "subtitle": "The investor pays at a discount and you receive that liquidity instantly; at maturity the business pays 100% and the investor receives their gain.",
+    "steps": [
+      {
+        "number": "01",
+        "title": "Upload your invoice",
+        "description": "Upload the XML or PDF of your receivable. Our system validates it automatically."
+      },
+      {
+        "number": "02",
+        "title": "Verification & scoring",
+        "description": "We analyze the debtor, amount, and maturity to generate a transparent risk profile."
+      },
+      {
+        "number": "03",
+        "title": "Stellar certification",
+        "description": "The invoice is certified on the network with a smart contract that guarantees the terms."
+      },
+      {
+        "number": "04",
+        "title": "Receive your liquidity",
+        "description": "Investors fund your invoice and you receive stablecoins in your wallet in under 48 hours."
+      }
+    ]
+  },
+  "flowSection": {
+    "sectionLabel": "Flow",
+    "title": "Understand the flow at a glance",
+    "subtitle": "The investor's payment goes directly to the supplier (immediate liquidity). At maturity, the business pays 100% and the escrow delivers it to the investor.",
+    "steps": [
+      { "label": "Supplier uploads invoice", "detail": "Linked to debtor business" },
+      { "label": "Faro validates & publishes", "detail": "On the marketplace" },
+      { "label": "Investor pays at discount", "detail": "8, 9, or 10%" },
+      { "label": "Supplier receives liquidity", "detail": "Immediate (investor payment)" },
+      { "label": "At maturity: business pays 100%", "detail": "To the platform" },
+      { "label": "Escrow releases to investor", "detail": "Profit = discount" }
+    ],
+    "infoTitle": "Where does the supplier's liquidity come from?",
+    "infoText": "The investor pays at a discount (e.g. 90% of value) and that amount is delivered to the supplier immediately. The escrow does not hold that payment: it protects the second part: when the business pays 100% at maturity, the escrow ensures that payment reaches the investor (their profit is the discount).",
+    "tryApp": "Try the flow in the app"
+  },
+  "featureDiagrams": {
+    "sectionLabel": "How we do it",
+    "title": "Validation, escrow & blockchain",
+    "subtitle": "Three pillars that give confidence to suppliers, businesses, and investors.",
+    "items": [
+      {
+        "title": "Validation first",
+        "description": "Invoices are validated and linked to the debtor business before being published on the marketplace. Transparency from the start."
+      },
+      {
+        "title": "Escrow at maturity",
+        "description": "The investor's payment goes to the supplier (immediate liquidity). The escrow protects the second part: when the business pays 100%, that amount is released to the investor."
+      },
+      {
+        "title": "Stellar Blockchain + Trustless Work",
+        "description": "Built on Stellar and integrated with Trustless Work for secure, transparent, and non-custodial financing."
+      }
+    ]
+  },
+  "mapSection": {
+    "sectionLabel": "Reach",
+    "title": "Faro connects businesses and investors",
+    "subtitle": "A global network on Stellar: suppliers, businesses, and investors on a single platform.",
+    "cards": [
+      { "title": "Invoices on marketplace", "value": "120+", "subtitle": "Available to fund" },
+      { "title": "Active investors", "value": "340+", "subtitle": "Connected to the network" },
+      { "title": "Liquidity mobilized", "value": "$2.4M", "subtitle": "In certified invoices" }
+    ],
+    "exploreMarket": "Explore marketplace"
+  },
+  "overlappingCards": {
+    "title": "Invoices on marketplace",
+    "subtitle": "Opportunities with 8, 9, or 10% discount. Liquidity for suppliers, profitability for investors.",
+    "invoices": [
+      { "id": "RWA-001", "debtor": "Comercial ABC S.A.", "amount": "$24,500", "rate": "8.2%", "term": "60 days" },
+      { "id": "RWA-002", "debtor": "Distribuidora Norte", "amount": "$18,750", "rate": "9.1%", "term": "45 days" },
+      { "id": "RWA-003", "debtor": "Tech Solutions MX", "amount": "$42,000", "rate": "7.5%", "term": "90 days" }
+    ],
+    "viewAll": "View all marketplace"
+  },
+  "trustedBy": {
+    "sectionLabel": "Powered by",
+    "partners": [
+      { "name": "Stellar", "label": "Stellar" },
+      { "name": "Trustless Work", "label": "Trustless Work" }
+    ],
+    "footerText": "Faro uses Stellar (SEP) and Trustless Work for secure and transparent escrow."
+  },
+  "footer": {
+    "app": "App",
+    "copyright": "© {year} Faro Protocol. All rights reserved."
+  }
+}

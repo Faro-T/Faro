@@ -1,85 +1,91 @@
+"use client"
+
 import { FileText, Landmark, ShieldCheck, Clock, BarChart3, Globe } from "lucide-react"
+import { useTranslations } from "next-intl"
 
-const features = [
-  {
-    icon: FileText,
-    title: "Certificación de facturas",
-    description:
-      "Sube y certifica tus facturas por cobrar en Stellar. Quedan respaldadas como activos reales (RWA) y disponibles para que los inversores las financien.",
-  },
-  {
-    icon: Clock,
-    title: "Liquidez en menos de 48h",
-    description:
-      "Accede a capital de trabajo sin esperar 30, 60 o 90 dias. El mercado financia tus facturas al instante.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Seguridad on-chain",
-    description:
-      "Cada factura se registra como un contrato inteligente inmutable. Transparencia total para todas las partes.",
-  },
-  {
-    icon: BarChart3,
-    title: "Rendimiento para inversores",
-    description:
-      "Los inversores acceden a oportunidades de renta fija respaldadas por facturas verificadas de empresas reales.",
-  },
-  {
-    icon: Landmark,
-    title: "Sin intermediarios bancarios",
-    description:
-      "Protocolo descentralizado que elimina la burocracia tradicional. Menores costos, mayor velocidad.",
-  },
-  {
-    icon: Globe,
-    title: "Acceso regional",
-    description:
-      "Disenado para PyMEs de Latinoamerica. Opera en multiples monedas estables sobre Stellar.",
-  },
-]
+const iconMap: Record<string, React.ComponentType<any>> = {
+  FileText, Landmark, ShieldCheck, Clock, BarChart3, Globe,
+}
 
-const comparison = [
-  {
-    feature: "Tiempo de aprobacion",
-    faro: "< 48 horas",
-    bank: "2-6 semanas",
-  },
-  {
-    feature: "Tasa de descuento",
-    faro: "1.5% - 3%",
-    bank: "4% - 12%",
-  },
-  {
-    feature: "Documentacion",
-    faro: "Factura XML/PDF",
-    bank: "Estados financieros, avales, garantias",
-  },
-  {
-    feature: "Transparencia",
-    faro: "On-chain, auditable",
-    bank: "Opaca",
-  },
-  {
-    feature: "Accesibilidad",
-    faro: "Cualquier PyME",
-    bank: "Historial crediticio requerido",
-  },
-]
+// Map feature index to icon
+const icons = [FileText, Clock, ShieldCheck, BarChart3, Landmark, Globe]
 
 export function Features() {
+  const t = useTranslations("features")
+
+  const features = [
+    {
+      icon: icons[0],
+      title: t("items.0.title"),
+      description: t("items.0.description"),
+    },
+    {
+      icon: icons[1],
+      title: t("items.1.title"),
+      description: t("items.1.description"),
+    },
+    {
+      icon: icons[2],
+      title: t("items.2.title"),
+      description: t("items.2.description"),
+    },
+    {
+      icon: icons[3],
+      title: t("items.3.title"),
+      description: t("items.3.description"),
+    },
+    {
+      icon: icons[4],
+      title: t("items.4.title"),
+      description: t("items.4.description"),
+    },
+    {
+      icon: icons[5],
+      title: t("items.5.title"),
+      description: t("items.5.description"),
+    },
+  ]
+
+  const comparison = [
+    {
+      feature: t("comparisonRows.0.feature"),
+      faro: t("comparisonRows.0.faro"),
+      bank: t("comparisonRows.0.bank"),
+    },
+    {
+      feature: t("comparisonRows.1.feature"),
+      faro: t("comparisonRows.1.faro"),
+      bank: t("comparisonRows.1.bank"),
+    },
+    {
+      feature: t("comparisonRows.2.feature"),
+      faro: t("comparisonRows.2.faro"),
+      bank: t("comparisonRows.2.bank"),
+    },
+    {
+      feature: t("comparisonRows.3.feature"),
+      faro: t("comparisonRows.3.faro"),
+      bank: t("comparisonRows.3.bank"),
+    },
+    {
+      feature: t("comparisonRows.4.feature"),
+      faro: t("comparisonRows.4.faro"),
+      bank: t("comparisonRows.4.bank"),
+    },
+  ]
+
   return (
     <section id="features" className="relative py-24 bg-background">
       <div className="mx-auto max-w-7xl px-6">
         <div className="text-center">
           <span className="text-sm font-medium uppercase tracking-widest text-[hsl(var(--accent))]">
-            Características
+            {t("sectionLabel")}
           </span>
           <h2 className="mt-4 font-display text-balance text-3xl font-bold sm:text-4xl text-foreground">
-            Todo lo que tu PyME necesita
+            {t("title")}
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-pretty text-muted-foreground">
-            Herramientas con confianza y tecnología: liquidez, transparencia y respaldo real.
+            {t("subtitle")}
           </p>
         </div>
 
@@ -101,17 +107,16 @@ export function Features() {
                 {feature.description}
               </p>
             </div>
-          );
-          })}
+          )})}
         </div>
 
         <div id="comparison" className="mt-24">
           <div className="text-center">
             <h3 className="font-display text-balance text-2xl font-bold sm:text-3xl">
-              Faro vs Banca Tradicional
+              {t("comparisonTitle")}
             </h3>
             <p className="mx-auto mt-4 max-w-xl text-pretty text-muted-foreground">
-              Compara el proceso de factoraje tradicional con nuestra plataforma descentralizada.
+              {t("comparisonSubtitle")}
             </p>
           </div>
 
@@ -120,13 +125,13 @@ export function Features() {
               <thead>
                 <tr className="border-b border-border bg-secondary/50">
                   <th className="px-6 py-4 text-left text-sm font-medium text-muted-foreground">
-                    Aspecto
+                    {t("aspect")}
                   </th>
                   <th className="px-6 py-4 text-left text-sm font-medium text-[hsl(var(--accent))]">
                     Faro
                   </th>
                   <th className="px-6 py-4 text-left text-sm font-medium text-muted-foreground">
-                    Banca
+                    {t("bank")}
                   </th>
                 </tr>
               </thead>

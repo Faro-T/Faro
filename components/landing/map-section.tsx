@@ -2,14 +2,13 @@
 
 import Link from "next/link"
 import { FileText, Users, DollarSign, ArrowRight } from "lucide-react"
+import { useTranslations } from "next-intl"
 
-/** Mapa de puntos (estilo Boundless): patron de dots que sugiere alcance global */
+const cardIcons = [FileText, Users, DollarSign]
+
 function DottedMap() {
   return (
-    <div
-      className="absolute inset-0 overflow-hidden rounded-2xl"
-      aria-hidden
-    >
+    <div className="absolute inset-0 overflow-hidden rounded-2xl" aria-hidden>
       <div
         className="absolute inset-0 opacity-60"
         style={{
@@ -34,47 +33,48 @@ function DottedMap() {
   )
 }
 
-const overlayCards = [
-  {
-    icon: FileText,
-    title: "Facturas en mercado",
-    value: "120+",
-    subtitle: "Disponibles para financiar",
-  },
-  {
-    icon: Users,
-    title: "Inversionistas activos",
-    value: "340+",
-    subtitle: "Conectados a la red",
-  },
-  {
-    icon: DollarSign,
-    title: "Liquidez movilizada",
-    value: "$2.4M",
-    subtitle: "En facturas certificadas",
-  },
-]
-
 export function MapSection() {
+  const t = useTranslations("mapSection")
+
+  const overlayCards = [
+    {
+      icon: cardIcons[0],
+      title: t("cards.0.title"),
+      value: t("cards.0.value"),
+      subtitle: t("cards.0.subtitle"),
+    },
+    {
+      icon: cardIcons[1],
+      title: t("cards.1.title"),
+      value: t("cards.1.value"),
+      subtitle: t("cards.1.subtitle"),
+    },
+    {
+      icon: cardIcons[2],
+      title: t("cards.2.title"),
+      value: t("cards.2.value"),
+      subtitle: t("cards.2.subtitle"),
+    },
+  ]
+
   return (
     <section className="relative py-24 bg-primary text-primary-foreground overflow-hidden">
       <div className="absolute inset-0 dot-grid opacity-10" style={{ backgroundImage: "radial-gradient(circle, hsl(var(--accent)) 1px, transparent 1px)" }} />
       <div className="relative mx-auto max-w-7xl px-6">
         <div className="text-center mb-16">
           <span className="text-sm font-medium uppercase tracking-widest text-[hsl(var(--accent))]">
-            Alcance
+            {t("sectionLabel")}
           </span>
           <h2 className="mt-4 font-display text-balance text-3xl font-bold sm:text-4xl">
-            Faro conecta negocios e inversionistas
+            {t("title")}
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-pretty text-primary-foreground/80">
-            Una red global sobre Stellar: proveedores, negocios e inversionistas en una sola plataforma.
+            {t("subtitle")}
           </p>
         </div>
 
         <div className="relative min-h-[420px] rounded-2xl border border-white/10 bg-primary/80 backdrop-blur-sm">
           <DottedMap />
-          {/* Overlay cards sobre el mapa */}
           <div className="relative z-10 flex flex-wrap justify-center items-center gap-6 p-8 sm:p-12">
             {overlayCards.map((card, i) => (
               <div
@@ -98,7 +98,7 @@ export function MapSection() {
               href="/app/market"
               className="inline-flex items-center gap-2 rounded-lg bg-[hsl(var(--accent))] px-5 py-2.5 text-sm font-semibold text-primary hover:opacity-90 transition-opacity"
             >
-              Explorar mercado
+              {t("exploreMarket")}
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
