@@ -1,5 +1,7 @@
 import type { Metadata } from "next"
 import { Plus_Jakarta_Sans } from "next/font/google"
+import { NextIntlClientProvider } from "next-intl"
+import { getLocale, getMessages } from "next-intl/server"
 
 import { AuthProvider } from "@/components/providers/auth-provider"
 import { ClientProviders } from "@/components/providers/client-providers"
@@ -71,17 +73,22 @@ export const metadata: Metadata = {
   alternates: { canonical: siteUrl },
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode
 }>) {
+  const locale = await getLocale()
+  const messages = await getMessages()
+
   return (
-    <html lang="es" className={plusJakarta.variable}>
+    <html lang={locale} className={plusJakarta.variable}>
       <body className="min-h-screen font-sans antialiased">
-        <AuthProvider>
-          <ClientProviders>{children}</ClientProviders>
-        </AuthProvider>
+        <NextIntlClientProvider messages={messages}>
+          <AuthProvider>
+            <ClientProviders>{children}</ClientProviders>
+          </AuthProvider>
+        </NextIntlClientProvider>
       </body>
     </html>
   )

@@ -2,57 +2,37 @@
 
 import Link from "next/link"
 import { Upload, CheckCircle2, Store, Wallet, Lock, Building2, ArrowDownRight } from "lucide-react"
+import { useTranslations } from "next-intl"
 
-const steps = [
-  {
-    icon: Upload,
-    label: "Proveedor sube factura",
-    detail: "Ligada al negocio deudor",
-  },
-  {
-    icon: CheckCircle2,
-    label: "Faro valida y publica",
-    detail: "En el mercado",
-  },
-  {
-    icon: Store,
-    label: "Inversionista paga con descuento",
-    detail: "8, 9 o 10%",
-  },
-  {
-    icon: Wallet,
-    label: "Proveedor recibe liquidez",
-    detail: "Inmediata (pago del inversionista)",
-  },
-  {
-    icon: Building2,
-    label: "Al vencimiento: negocio paga 100%",
-    detail: "A la plataforma",
-  },
-  {
-    icon: Lock,
-    label: "Escrow libera al inversionista",
-    detail: "Ganancia = descuento",
-  },
-]
+const icons = [Upload, CheckCircle2, Store, Wallet, Building2, Lock]
 
 export function FlowSection() {
+  const t = useTranslations("flowSection")
+
+  const steps = [
+    { icon: icons[0], label: t("steps.0.label"), detail: t("steps.0.detail") },
+    { icon: icons[1], label: t("steps.1.label"), detail: t("steps.1.detail") },
+    { icon: icons[2], label: t("steps.2.label"), detail: t("steps.2.detail") },
+    { icon: icons[3], label: t("steps.3.label"), detail: t("steps.3.detail") },
+    { icon: icons[4], label: t("steps.4.label"), detail: t("steps.4.detail") },
+    { icon: icons[5], label: t("steps.5.label"), detail: t("steps.5.detail") },
+  ]
+
   return (
     <section id="flujo" className="relative py-24 overflow-hidden bg-background">
       <div className="mx-auto max-w-7xl px-6">
         <div className="text-center">
           <span className="text-sm font-medium uppercase tracking-widest text-[hsl(var(--accent))]">
-            Flujo
+            {t("sectionLabel")}
           </span>
           <h2 className="mt-4 font-display text-balance text-3xl font-bold sm:text-4xl text-foreground">
-            Entiende el flujo en un vistazo
+            {t("title")}
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-pretty text-muted-foreground">
-            El pago del inversionista va directo al proveedor (liquidez inmediata). Al vencimiento, el negocio paga el 100% y el escrow lo entrega al inversionista.
+            {t("subtitle")}
           </p>
         </div>
 
-        {/* Flujo visual: pasos conectados */}
         <div className="mt-16 flex flex-wrap justify-center gap-4 sm:gap-6">
           {steps.map((step, i) => {
             const useAccent = i === 2 || i === 3
@@ -75,33 +55,27 @@ export function FlowSection() {
                 </div>
               )}
             </div>
-          );
-          })}
+          )})}
         </div>
 
-        {/* Conector vertical en móvil */}
         <div className="mt-8 flex flex-col items-center gap-2 sm:hidden">
           {steps.map((_, i) =>
             i < steps.length - 1 ? (
-              <div
-                key={i}
-                className="h-4 w-px bg-gradient-to-b from-[hsl(var(--accent))]/40 to-[hsl(var(--accent))]/10"
-              />
+              <div key={i} className="h-4 w-px bg-gradient-to-b from-[hsl(var(--accent))]/40 to-[hsl(var(--accent))]/10" />
             ) : null
           )}
         </div>
 
-        {/* Aclaración: dos momentos del dinero */}
         <div className="mt-12 rounded-xl border border-[hsl(var(--accent))]/20 bg-[hsl(var(--accent))]/5 p-6 text-left max-w-2xl mx-auto border-l-4 border-l-[hsl(var(--accent))]">
-          <p className="text-sm font-semibold text-[hsl(var(--accent))] mb-2">¿De dónde sale la liquidez al proveedor?</p>
+          <p className="text-sm font-semibold text-[hsl(var(--accent))] mb-2">{t("infoTitle")}</p>
           <p className="text-sm text-muted-foreground">
-            El <strong>inversionista</strong> paga con descuento (ej. 90% del valor) y ese monto se entrega al <strong>proveedor</strong> de inmediato. El <strong>escrow</strong> no retiene ese pago: protege la segunda parte: cuando el <strong>negocio</strong> paga el 100% al vencimiento, el escrow asegura que ese pago llegue al inversionista (su ganancia es el descuento).
+            {t("infoText")}
           </p>
         </div>
 
         <div className="mt-10 text-center">
           <Link href="/app" className="btn-accent inline-flex gap-2">
-            Probar el flujo en la app
+            {t("tryApp")}
             <ArrowDownRight className="h-4 w-4" />
           </Link>
         </div>

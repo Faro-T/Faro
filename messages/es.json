@@ -1,0 +1,169 @@
+{
+  "nav": {
+    "features": "Características",
+    "flow": "Flujo",
+    "comparison": "Comparativa",
+    "signIn": "Iniciar sesión",
+    "signUp": "Registrarse",
+    "dashboard": "Ir al dashboard",
+    "enter": "Entrar",
+    "toggleMenu": "Toggle menu"
+  },
+  "hero": {
+    "poweredBy": "Impulsado por Stellar · Confianza y tecnología",
+    "title1": "Liquidez real.",
+    "title2": "Para tu negocio.",
+    "subtitle": "Liquidez inmediata para tu PyME. Certifica y sube facturas por cobrar con respaldo on-chain, sin bancos ni burocracia. Seriedad y transparencia.",
+    "secureEscrow": "Escrow seguro",
+    "liquidity48h": "Liquidez 48h",
+    "discount8to10": "8–10% descuento",
+    "cta": "Comenzar",
+    "viewFlow": "Ver flujo",
+    "stats": [
+      { "value": "$2.4M", "label": "Facturas certificadas" },
+      { "value": "340+", "label": "PyMEs activas" },
+      { "value": "< 48h", "label": "Tiempo de liquidez" }
+    ],
+    "onChainBacking": "Respaldo on-chain",
+    "clearReturns": "Rendimientos claros",
+    "visualSpace": "Espacio para ilustraciones y animaciones",
+    "visualDesc": "Aquí puedes integrar diagramas del flujo, vídeos o animaciones del producto."
+  },
+  "features": {
+    "sectionLabel": "Características",
+    "title": "Todo lo que tu PyME necesita",
+    "subtitle": "Herramientas con confianza y tecnología: liquidez, transparencia y respaldo real.",
+    "items": [
+      {
+        "title": "Certificación de facturas",
+        "description": "Sube y certifica tus facturas por cobrar en Stellar. Quedan respaldadas como activos reales (RWA) y disponibles para que los inversores las financien."
+      },
+      {
+        "title": "Liquidez en menos de 48h",
+        "description": "Accede a capital de trabajo sin esperar 30, 60 o 90 dias. El mercado financia tus facturas al instante."
+      },
+      {
+        "title": "Seguridad on-chain",
+        "description": "Cada factura se registra como un contrato inteligente inmutable. Transparencia total para todas las partes."
+      },
+      {
+        "title": "Rendimiento para inversores",
+        "description": "Los inversores acceden a oportunidades de renta fija respaldadas por facturas verificadas de empresas reales."
+      },
+      {
+        "title": "Sin intermediarios bancarios",
+        "description": "Protocolo descentralizado que elimina la burocracia tradicional. Menores costos, mayor velocidad."
+      },
+      {
+        "title": "Acceso regional",
+        "description": "Disenado para PyMEs de Latinoamerica. Opera en multiples monedas estables sobre Stellar."
+      }
+    ],
+    "comparisonTitle": "Faro vs Banca Tradicional",
+    "comparisonSubtitle": "Compara el proceso de factoraje tradicional con nuestra plataforma descentralizada.",
+    "aspect": "Aspecto",
+    "bank": "Banca",
+    "comparisonRows": [
+      { "feature": "Tiempo de aprobacion", "faro": "< 48 horas", "bank": "2-6 semanas" },
+      { "feature": "Tasa de descuento", "faro": "1.5% - 3%", "bank": "4% - 12%" },
+      { "feature": "Documentacion", "faro": "Factura XML/PDF", "bank": "Estados financieros, avales, garantias" },
+      { "feature": "Transparencia", "faro": "On-chain, auditable", "bank": "Opaca" },
+      { "feature": "Accesibilidad", "faro": "Cualquier PyME", "bank": "Historial crediticio requerido" }
+    ]
+  },
+  "howItWorks": {
+    "sectionLabel": "Proceso",
+    "title": "Cómo funciona",
+    "subtitle": "El inversionista paga con descuento y tú recibes esa liquidez al instante; al vencimiento el negocio paga el 100% y el inversionista recibe su ganancia.",
+    "steps": [
+      {
+        "number": "01",
+        "title": "Sube tu factura",
+        "description": "Carga el XML o PDF de tu factura por cobrar. Nuestro sistema la valida automaticamente."
+      },
+      {
+        "number": "02",
+        "title": "Verificacion y scoring",
+        "description": "Analizamos al deudor, monto y vencimiento para generar un perfil de riesgo transparente."
+      },
+      {
+        "number": "03",
+        "title": "Certificación en Stellar",
+        "description": "La factura se certifica en la red con un contrato inteligente que garantiza los términos."
+      },
+      {
+        "number": "04",
+        "title": "Recibe tu liquidez",
+        "description": "Inversores financian tu factura y recibes stablecoins en tu wallet en menos de 48 horas."
+      }
+    ]
+  },
+  "flowSection": {
+    "sectionLabel": "Flujo",
+    "title": "Entiende el flujo en un vistazo",
+    "subtitle": "El pago del inversionista va directo al proveedor (liquidez inmediata). Al vencimiento, el negocio paga el 100% y el escrow lo entrega al inversionista.",
+    "steps": [
+      { "label": "Proveedor sube factura", "detail": "Ligada al negocio deudor" },
+      { "label": "Faro valida y publica", "detail": "En el mercado" },
+      { "label": "Inversionista paga con descuento", "detail": "8, 9 o 10%" },
+      { "label": "Proveedor recibe liquidez", "detail": "Inmediata (pago del inversionista)" },
+      { "label": "Al vencimiento: negocio paga 100%", "detail": "A la plataforma" },
+      { "label": "Escrow libera al inversionista", "detail": "Ganancia = descuento" }
+    ],
+    "infoTitle": "¿De dónde sale la liquidez al proveedor?",
+    "infoText": "El inversionista paga con descuento (ej. 90% del valor) y ese monto se entrega al proveedor de inmediato. El escrow no retiene ese pago: protege la segunda parte: cuando el negocio paga el 100% al vencimiento, el escrow asegura que ese pago llegue al inversionista (su ganancia es el descuento).",
+    "tryApp": "Probar el flujo en la app"
+  },
+  "featureDiagrams": {
+    "sectionLabel": "Cómo lo hacemos",
+    "title": "Validación, escrow y blockchain",
+    "subtitle": "Tres pilares que dan confianza a proveedores, negocios e inversionistas.",
+    "items": [
+      {
+        "title": "Validación primero",
+        "description": "Las facturas se validan y se ligan al negocio deudor antes de publicarse en el mercado. Transparencia desde el inicio."
+      },
+      {
+        "title": "Escrow al vencimiento",
+        "description": "El pago del inversionista va al proveedor (liquidez inmediata). El escrow protege la segunda parte: cuando el negocio paga el 100%, ese monto se libera al inversionista."
+      },
+      {
+        "title": "Blockchain Stellar + Trustless Work",
+        "description": "Construido sobre Stellar e integrado con Trustless Work para financiamiento seguro, transparente y sin custodia."
+      }
+    ]
+  },
+  "mapSection": {
+    "sectionLabel": "Alcance",
+    "title": "Faro conecta negocios e inversionistas",
+    "subtitle": "Una red global sobre Stellar: proveedores, negocios e inversionistas en una sola plataforma.",
+    "cards": [
+      { "title": "Facturas en mercado", "value": "120+", "subtitle": "Disponibles para financiar" },
+      { "title": "Inversionistas activos", "value": "340+", "subtitle": "Conectados a la red" },
+      { "title": "Liquidez movilizada", "value": "$2.4M", "subtitle": "En facturas certificadas" }
+    ],
+    "exploreMarket": "Explorar mercado"
+  },
+  "overlappingCards": {
+    "title": "Facturas en mercado",
+    "subtitle": "Oportunidades con descuento 8, 9 o 10%. Liquidez para proveedores, rentabilidad para inversionistas.",
+    "invoices": [
+      { "id": "RWA-001", "debtor": "Comercial ABC S.A.", "amount": "$24,500", "rate": "8.2%", "term": "60 días" },
+      { "id": "RWA-002", "debtor": "Distribuidora Norte", "amount": "$18,750", "rate": "9.1%", "term": "45 días" },
+      { "id": "RWA-003", "debtor": "Tech Solutions MX", "amount": "$42,000", "rate": "7.5%", "term": "90 días" }
+    ],
+    "viewAll": "Ver todo el mercado"
+  },
+  "trustedBy": {
+    "sectionLabel": "Impulsado por",
+    "partners": [
+      { "name": "Stellar", "label": "Stellar" },
+      { "name": "Trustless Work", "label": "Trustless Work" }
+    ],
+    "footerText": "Faro utiliza Stellar (SEP) y Trustless Work para escrow seguro y transparente."
+  },
+  "footer": {
+    "app": "App",
+    "copyright": "© {year} Faro Protocol. Todos los derechos reservados."
+  }
+}
